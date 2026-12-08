@@ -10,17 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      try {
-        const savedTheme = localStorage.getItem('portfolio-theme');
-        const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = savedTheme || preferredTheme;
-      } catch {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    }());
-  </script>
+  <script src="scripts/theme-init.js"></script>
 </head>
 <body>
   <div class="topbar">
@@ -45,7 +35,7 @@
           <p class="hero-lead">Profil orienté <strong>DevOps, Infrastructure &amp; DevSecOps</strong>. J’automatise les environnements, fiabilise les déploiements et intègre la sécurité au cycle de livraison.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projets">Explorer mes réalisations <span>↘</span></a>
-            <a class="btn btn-secondary" href="CV_2026_Mandranto Fitahiana_RATSIANDAVANA.pdf" download>Télécharger mon CV ↓</a>
+            <a class="btn btn-secondary" href="assets/CV_2026_Mandranto Fitahiana_RATSIANDAVANA.pdf" download>Télécharger mon CV ↓</a>
           </div>
           <div class="hero-meta"><span>Madagascar</span><span>Linux · Kubernetes · CI/CD</span><span>Apprentissage continu</span></div>
         </div>
@@ -97,7 +87,7 @@
     <section class="section" id="profil">
       <div class="container about-grid">
         <div class="portrait-frame reveal">
-          <img class="portrait" src="soutenance.jpeg" alt="Portrait de Ratsiandavana Mandranto Fitahiana">
+          <img class="portrait" src="assets/soutenance.jpeg" alt="Portrait de Ratsiandavana Mandranto Fitahiana">
           <span class="portrait-tag">SYSTEMS / AUTOMATION / SECURITY</span>
         </div>
         <div class="about-copy reveal">
@@ -117,21 +107,10 @@
     <section class="section" id="competences">
       <div class="container">
         <div class="section-head reveal"><span class="eyebrow">02 / Stack technique</span><h2>Les outils derrière <span class="accent">l’infrastructure.</span></h2><p>Des compétences développées à travers mes expériences, mes travaux pratiques et la réalisation de mon infrastructure de démonstration.</p></div>
-        <div class="skill-grid">
-          <article class="skill-card reveal"><div class="skill-icon">01</div><h3>Infrastructure &amp; Virtualisation</h3><p>Administration d’environnements Linux, virtualisation et gestion des ressources d’infrastructure.</p></article>
-          <article class="skill-card reveal"><div class="skill-icon">02</div><h3>Infrastructure as Code</h3><p>Provisionnement reproductible avec Terraform et configuration automatisée avec Ansible.</p></article>
-          <article class="skill-card reveal"><div class="skill-icon">03</div><h3>Conteneurs &amp; Orchestration</h3><p>Construction et gestion d’images Docker, déploiement et orchestration avec Kubernetes.</p></article>
-          <article class="skill-card reveal"><div class="skill-icon">04</div><h3>CI/CD &amp; Automatisation</h3><p>Conception de pipelines GitLab CI/CD pour automatiser les étapes de validation, construction et déploiement.</p></article>
-          <article class="skill-card reveal"><div class="skill-icon">05</div><h3>DevSecOps &amp; Supply Chain</h3><p>Signature et vérification d’images avec Cosign, analyse de vulnérabilités et génération de SBOM.</p></article>
-          <article class="skill-card reveal"><div class="skill-icon">06</div><h3>Cloud &amp; Réseaux</h3><p>Premières pratiques sur AWS et Google Cloud Platform, avec des bases en réseaux et accès distants sécurisés.</p></article>
-        </div>
+        <div class="skill-grid" id="skillGrid"></div>
         <div class="tech-cloud reveal">
           <strong>Technologies &amp; outils</strong>
-          <div class="tech-list">
-            <span class="tech">Linux / Ubuntu Server</span><span class="tech">Proxmox</span><span class="tech">Terraform</span><span class="tech">Ansible</span>
-            <span class="tech">Docker</span><span class="tech">Kubernetes</span><span class="tech">GitLab CI/CD</span><span class="tech">Git</span>
-            <span class="tech">Harbor</span><span class="tech">Cosign</span><span class="tech">SBOM</span><span class="tech">AWS</span><span class="tech">GCP</span><span class="tech">SSH</span>
-          </div>
+          <div class="tech-list" id="techList"></div>
         </div>
       </div>
     </section>
@@ -163,18 +142,7 @@
               <div class="arch-node highlight">CLUSTER KUBERNETES</div>
             </div>
           </article>
-          <article class="project-card reveal">
-            <div class="project-top"><span class="project-index">PROJECT_02</span><span class="project-type">Projet personnel</span></div>
-            <h3>TaskFlow · Application collaborative</h3>
-            <p>Prototype d’application de gestion de tâches et de projets, utilisé comme support applicatif pour explorer les besoins de livraison et d’exploitation d’un service.</p>
-            <div class="tech-list"><span class="tech">Node.js</span><span class="tech">TypeScript</span><span class="tech">React</span><span class="tech">MySQL</span><span class="tech">Docker</span></div>
-          </article>
-          <article class="project-card reveal">
-            <div class="project-top"><span class="project-index">PROJECT_03</span><span class="project-type">Systèmes &amp; déploiement</span></div>
-            <h3>Environnements conteneurisés</h3>
-            <p>Pratique du packaging et de l’exécution de services avec Docker et Docker Compose, ainsi que de leur déploiement dans un environnement Kubernetes.</p>
-            <div class="tech-list"><span class="tech">Docker</span><span class="tech">Docker Compose</span><span class="tech">Kubernetes</span><span class="tech">Linux</span></div>
-          </article>
+          <div class="project-grid-slot" id="projectGrid"></div>
         </div>
       </div>
     </section>
@@ -182,18 +150,10 @@
     <section class="section" id="parcours">
       <div class="container">
         <div class="section-head reveal"><span class="eyebrow">04 / Parcours</span><h2>Un parcours qui m’a mené vers <span class="accent">l’infrastructure.</span></h2><p>Des premières expériences en développement à une spécialisation progressive dans les systèmes, l’automatisation et le DevOps.</p></div>
-        <div class="timeline">
-          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>JUIN – NOVEMBRE 2026</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · DevOps &amp; Administration systèmes et réseaux</h3><div class="place">IBONIA</div><p>Expérience orientée vers les pratiques DevOps, l’administration des systèmes et des réseaux, et l’automatisation des environnements.</p></div></div>
-          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>SEPTEMBRE – NOVEMBRE 2024</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · Développement &amp; pratiques CI/CD</h3><div class="place">Canal+ Madagascar</div><p>Participation à des travaux autour d’une application de gestion de stock et découverte des pratiques d’intégration et de livraison continues.</p></div></div>
-          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>OCTOBRE – NOVEMBRE 2023</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · Développement Web</h3><div class="place">Entreprendre À Madagascar</div><p>Première expérience professionnelle en développement Web, notamment avec Flask, HTML et CSS.</p></div></div>
-        </div>
+        <div class="timeline" id="experienceList"></div>
         <div class="education-section reveal">
           <span class="eyebrow">Formation</span>
-          <div class="education-grid">
-            <article class="education-card"><span class="year">2025 – 2026</span><h3>Master 2</h3><p>Ingénierie des systèmes d’information intégrés · ENI Fianarantsoa</p></article>
-            <article class="education-card"><span class="year">2024 – 2025</span><h3>Master 1</h3><p>Informatique · ENI Fianarantsoa</p></article>
-            <article class="education-card"><span class="year">2021 – 2024</span><h3>Licence professionnelle</h3><p>Informatique · ENI Fianarantsoa</p></article>
-          </div>
+          <div class="education-grid" id="educationGrid"></div>
         </div>
       </div>
     </section>
@@ -202,13 +162,7 @@
       <div class="container">
         <div class="contact-panel reveal">
           <div><span class="eyebrow">05 / Contact</span><h3>Un projet, une équipe, une opportunité ?<br><span class="accent">Parlons technique.</span></h3><p>Je suis ouvert aux opportunités en DevOps, CI/CD, administration Linux, automatisation des infrastructures et DevSecOps. Motivé à apprendre, progresser et contribuer à des projets concrets.</p><a class="btn btn-primary" href="mailto:mandrantofit@gmail.com">Entrer en contact ↗</a></div>
-          <div class="contact-links">
-            <a class="contact-link" href="mailto:mandrantofit@gmail.com"><span>✉ Email</span><span>mandrantofit@gmail.com ↗</span></a>
-            <a class="contact-link" href="https://wa.me/261342582212" target="_blank" rel="noopener noreferrer"><span>◉ WhatsApp</span><span>Me contacter ↗</span></a>
-            <a class="contact-link" href="https://github.com/mandrantofit" target="_blank" rel="noopener noreferrer"><span>⌘ GitHub</span><span>mandrantofit ↗</span></a>
-            <a class="contact-link" href="https://www.linkedin.com/in/mandrantofit/" target="_blank" rel="noopener noreferrer"><span>in LinkedIn</span><span>mandrantofit ↗</span></a>
-            <a class="contact-link" href="CV_2026_Mandranto Fitahiana_RATSIANDAVANA.pdf" download><span>↓ Curriculum vitæ</span><span>Télécharger ↗</span></a>
-          </div>
+          <div class="contact-links" id="contactLinks"></div>
         </div>
       </div>
     </section>
@@ -217,58 +171,30 @@
   <footer><div class="container footer-inner"><span>© <span id="year"></span> Ratsiandavana Mandranto Fitahiana</span><span class="accent">L’automatisation progresse. Le backlog aussi.</span></div></footer>
   <a class="back-top" id="backTop" href="#accueil" aria-label="Retour en haut">↑</a>
 
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    const themeToggle = document.getElementById('themeToggle');
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-
-    const applyTheme = (theme, persist = false) => {
-      const isLight = theme === 'light';
-      document.documentElement.dataset.theme = theme;
-      themeToggle.textContent = isLight ? '☾' : '☼';
-      themeToggle.setAttribute('aria-label', isLight ? 'Activer le thème sombre' : 'Activer le thème clair');
-      themeToggle.setAttribute('title', isLight ? 'Activer le thème sombre' : 'Activer le thème clair');
-      themeToggle.setAttribute('aria-pressed', String(isLight));
-      themeColor.setAttribute('content', isLight ? '#f3f7fb' : '#080d18');
-
-      if (persist) {
-        try {
-          localStorage.setItem('portfolio-theme', theme);
-        } catch {
-          return;
-        }
-      }
-    };
-
-    applyTheme(document.documentElement.dataset.theme || 'dark');
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme, true);
-    });
-
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '✕' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = '☰';
-    }));
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    const backTop = document.getElementById('backTop');
-    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 550), { passive: true });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <template id="skill-card-template">
+    <article class="skill-card reveal"><div class="skill-icon" data-bind="number"></div><h3 data-bind="title"></h3><p data-bind="description"></p></article>
+  </template>
+  <template id="tech-tag-template"><span class="tech" data-bind="value"></span></template>
+  <template id="project-card-template">
+    <article class="project-card reveal">
+      <div class="project-top"><span class="project-index" data-bind="index"></span><span class="project-type" data-bind="type"></span></div>
+      <h3 data-bind="title"></h3><p data-bind="description"></p><div class="tech-list" data-list="technologies"></div>
+    </article>
+  </template>
+  <template id="experience-card-template">
+    <div class="timeline-item reveal"><div class="timeline-card">
+      <div class="timeline-meta"><span data-bind="period"></span><span data-bind="category"></span></div>
+      <h3 data-bind="title"></h3><div class="place" data-bind="place"></div><p data-bind="description"></p>
+    </div></div>
+  </template>
+  <template id="education-card-template">
+    <article class="education-card"><span class="year" data-bind="year"></span><h3 data-bind="title"></h3><p data-bind="description"></p></article>
+  </template>
+  <template id="contact-link-template">
+    <a class="contact-link" data-bind="href"><span data-bind="label"></span><span data-bind="value"></span></a>
+  </template>
+  <script src="scripts/content.js"></script>
+  <script src="scripts/components.js"></script>
+  <script src="scripts/main.js"></script>
 </body>
 </html>

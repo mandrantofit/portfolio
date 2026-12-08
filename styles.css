@@ -142,6 +142,7 @@ button { font: inherit; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 9px; }
 .tech { font: .7rem var(--mono); padding: 7px 10px; color: #c4d2e6; background: rgba(117,167,255,.08); border: 1px solid rgba(117,167,255,.14); border-radius: 6px; }
 .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+.project-grid-slot { display: contents; }
 .project-card { padding: 27px; transition: .25s; position: relative; overflow: hidden; }
 .project-card { transition: transform .25s, border-color .25s, background .25s, box-shadow .25s; }
 .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px; }
