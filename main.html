@@ -1,531 +1,226 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ratsiandavana Mandranto Fitahiana</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #17a2b8;
-            --primary-soft: #3dc3df;
-            --bg: #f5fbff;
-            --surface: rgba(255, 255, 255, 0.92);
-            --text: #1f3040;
-            --muted: #5e6d7a;
-            --shadow: 0 24px 80px rgba(31, 48, 64, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', Arial, sans-serif;
-            background: linear-gradient(180deg, #eef8ff 0%, #fdfefe 52%, #ffffff 100%);
-            color: var(--text);
-            scroll-behavior: smooth;
-            min-height: 100vh;
-        }
-
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        body::before {
-            top: -120px;
-            left: -120px;
-            width: 320px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(23, 162, 184, 0.28), transparent 62%);
-        }
-
-        body::after {
-            bottom: -100px;
-            right: -100px;
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, rgba(61, 195, 223, 0.22), transparent 62%);
-        }
-
-        .navbar {
-            background: rgba(23, 162, 184, 0.95);
-            backdrop-filter: saturate(180%) blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .navbar-brand,
-        .navbar-nav .nav-link {
-            color: white !important;
-            font-weight: 600;
-        }
-
-        .navbar-nav .nav-link:hover {
-            color: #eafcff !important;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #17a2b8, #3db9d7);
-            color: white;
-            padding: 80px 0 60px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
-            box-shadow: var(--shadow);
-        }
-
-        .header::after {
-            content: "";
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
-            top: 20px;
-            right: -80px;
-        }
-
-        .header h1 {
-            font-size: clamp(2.5rem, 4vw, 3.4rem);
-            letter-spacing: 0.02em;
-            margin-bottom: 16px;
-        }
-
-        .header p {
-            font-size: 1.1rem;
-            max-width: 760px;
-            margin: 0 auto;
-            line-height: 1.7;
-        }
-
-        section {
-            padding: 70px 0;
-        }
-
-        section .section-card {
-            background: var(--surface);
-            border-radius: 26px;
-            box-shadow: var(--shadow);
-            padding: 40px 30px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-        }
-
-        section h2 {
-            margin-bottom: 30px;
-            text-align: center;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            position: relative;
-        }
-
-        section h2::after {
-            content: "";
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--primary);
-            margin: 18px auto 0;
-            border-radius: 999px;
-        }
-
-        .about img {
-            width: 240px;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 24px;
-            margin-bottom: 20px;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            box-shadow: 0 24px 70px rgba(23, 162, 184, 0.16);
-        }
-
-        .about img:hover {
-            transform: translateY(-6px);
-        }
-
-        .about-text {
-            text-align: center;
-        }
-
-        .about-text p {
-            max-width: 760px;
-            margin: 0 auto;
-            color: var(--muted);
-            line-height: 1.85;
-        }
-
-        .skills .row > div,
-        .projects .project-list li,
-        .services .service-card,
-        .contact .contact-card {
-            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-        }
-
-        .skills .row > div {
-            padding: 18px;
-        }
-
-        .skills h4 {
-            margin-bottom: 16px;
-            font-weight: 600;
-        }
-
-        .skills p,
-        .projects .project-list li,
-        .services p,
-        .contact p {
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        .project-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .project-list li {
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(31, 48, 64, 0.08);
-        }
-
-        .project-list li:last-child {
-            border-bottom: none;
-        }
-
-        .project-list strong {
-            color: var(--text);
-        }
-
-        .services .service-card {
-            margin: 15px 0;
-            padding: 28px 22px;
-            border-radius: 22px;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
-            text-align: center;
-            min-height: 360px;
-        }
-
-        .services .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
-        }
-
-        .services .service-card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 18px;
-            margin-bottom: 22px;
-        }
-
-        .services .service-card h4 {
-            margin-bottom: 14px;
-            font-size: 1.3rem;
-        }
-
-        .btn-info {
-            background: linear-gradient(135deg, #26c8e3, #0f91ab);
-            border: none;
-            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
-        }
-
-        .btn-info:hover {
-            background: linear-gradient(135deg, #37d5ee, #10a5c0);
-        }
-
-        .contact-card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 34px 30px;
-            border-radius: 24px;
-            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
-            text-align: center;
-        }
-
-        .contact-card i {
-            color: var(--primary);
-            margin-right: 8px;
-        }
-
-        .contact-form {
-            display: grid;
-            gap: 16px;
-            margin-top: 24px;
-            text-align: left;
-        }
-
-        .contact-form label {
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: 6px;
-            display: block;
-        }
-
-        .contact-input,
-        .contact-textarea {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid rgba(31, 48, 64, 0.12);
-            border-radius: 16px;
-            background: #f7fbff;
-            color: var(--text);
-            font-size: 1rem;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .contact-input:focus,
-        .contact-textarea:focus {
-            outline: none;
-            border-color: rgba(23, 162, 184, 0.8);
-            box-shadow: 0 0 0 5px rgba(23, 162, 184, 0.12);
-        }
-
-        .contact-textarea {
-            min-height: 160px;
-            resize: vertical;
-        }
-
-        .contact-button {
-            width: 100%;
-            padding: 14px 20px;
-            border-radius: 16px;
-            border: none;
-            background: linear-gradient(135deg, #17a2b8, #26c8e3);
-            color: white;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-        }
-
-        .contact-button:hover {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, #10a5c0, #1ca8c7);
-            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.16);
-        }
-
-        .contact-card:hover,
-        .service-card:hover,
-        .project-list li:hover,
-        .skills .row > div:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 28px 85px rgba(15, 23, 42, 0.1);
-        }
-
-        .project-list li {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .contact-card p strong {
-            color: var(--text);
-        }
-
-        footer {
-            background: #0f9bb2;
-            color: white;
-            text-align: center;
-            padding: 22px 0;
-            margin-top: 30px;
-        }
-
-        footer a {
-            color: rgba(255, 255, 255, 0.92);
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        .fade-up {
-            opacity: 0;
-            animation: fadeInUp 0.9s ease forwards;
-        }
-
-        .fade-up:nth-child(1) {
-            animation-delay: 0.12s;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 60px 0 45px;
-            }
-
-            .section-card {
-                padding: 30px 20px;
-            }
-
-            .services .service-card {
-                min-height: auto;
-            }
-
-            .about img {
-                width: 200px;
-                height: 200px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Portfolio de Ratsiandavana Mandranto Fitahiana, profil orienté DevOps, infrastructure, CI/CD et DevSecOps.">
+  <title>Mandranto Fitahiana | DevOps & Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container">
-            <a class="navbar-brand" href="#">Portfolio</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
+  <div class="topbar">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil"><span class="brand-mark">MF</span><span>mandranto<span class="accent">.dev</span></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
+      </div>
     </nav>
+  </div>
 
-    <!-- Header Section -->
-    <header class="header">
-        <h1 class="fade-up">Hello, I'm Mandranto</h1>
-        <p class="fade-up" style="animation-delay: 0.12s;">Full-Stack Developer | Available for freelance work</p>
+  <main>
+    <header class="hero container" id="accueil">
+      <div class="hero-grid">
+        <div>
+          <div class="status"><span class="pulse"></span> DISPONIBLE POUR DE NOUVELLES OPPORTUNITÉS</div>
+          <p class="eyebrow hero-intro">Bonjour, je suis</p>
+          <h1>Mandranto<br><span>Fitahiana.</span></h1>
+          <p class="hero-lead">Profil orienté <strong>DevOps, Infrastructure &amp; DevSecOps</strong>. J’automatise les environnements, fiabilise les déploiements et intègre la sécurité au cycle de livraison.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projets">Explorer mes réalisations <span>↘</span></a>
+            <a class="btn btn-secondary" href="CV_2026-04-21_Mandranto Fitahiana_RATSIANDAVANA.pdf" download>Télécharger mon CV ↓</a>
+          </div>
+          <div class="hero-meta"><span>Madagascar</span><span>Linux · Kubernetes · CI/CD</span><span>Apprentissage continu</span></div>
+        </div>
+        <div class="terminal-wrap" aria-label="Illustration d'un terminal DevOps">
+          <span class="hero-orbit"></span>
+          <div class="terminal">
+            <div class="terminal-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="terminal-title">mandranto@infra: ~</span></div>
+            <div class="terminal-body">
+              <div><span class="prompt">mandranto@infra</span>:~$ <span class="command">whoami</span></div>
+              <div class="success">DevOps &amp; Infrastructure enthusiast</div>
+              <br>
+              <div><span class="prompt">mandranto@infra</span>:~$ <span class="command">cat focus.yml</span></div>
+              <div class="indent">infrastructure_as_code: Terraform</div>
+              <div class="indent">configuration: Ansible</div>
+              <div class="indent">orchestration: Kubernetes</div>
+              <div class="indent">delivery: GitLab CI/CD</div>
+              <div class="indent">security: DevSecOps</div>
+              <br>
+              <div><span class="prompt">mandranto@infra</span>:~$ <span class="command">kubectl get nodes</span></div>
+              <div class="success">NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STATUS</div>
+              <div>k8s-master&nbsp;&nbsp; <span class="success">Ready</span></div>
+              <div>k8s-worker1&nbsp; <span class="success">Ready</span></div>
+              <div>k8s-worker2&nbsp; <span class="success">Ready</span></div>
+              <br>
+              <div><span class="prompt">mandranto@infra</span>:~$ <span class="cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container section-card fade-up">
-            <div class="row justify-content-center">
-                <div class="col-md-5 text-center">
-                    <img class="profile-img" src="sary.jpg" alt="Profile Image">
-                    <h3>Ratsiandavana Mandranto Fitahiana</h3>
-                    <p>Student at <a href="https://eni.mg/" target="_blank">ENI</a> - Curious, motivated, and passionate about modern technologies, always in continuous learning to develop innovative solutions.</p>
-                </div>
+    <div class="quick-strip">
+      <div class="quick-grid container">
+        <div class="quick-item"><strong>Infrastructure</strong><span>Proxmox · Linux · Réseaux</span></div>
+        <div class="quick-item"><strong>Automatisation</strong><span>Terraform · Ansible</span></div>
+        <div class="quick-item"><strong>Orchestration</strong><span>Docker · Kubernetes</span></div>
+        <div class="quick-item"><strong>Livraison sécurisée</strong><span>GitLab CI/CD · DevSecOps</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="profil">
+      <div class="container about-grid">
+        <div class="portrait-frame reveal">
+          <img class="portrait" src="soutenance.jpeg" alt="Portrait de Ratsiandavana Mandranto Fitahiana">
+          <span class="portrait-tag">SYSTEMS / AUTOMATION / SECURITY</span>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">01 / Profil</span>
+          <h2 class="profile-heading">Construire des infrastructures <span class="accent">fiables</span>, pas seulement les faire fonctionner.</h2>
+          <p>Je suis Ratsiandavana Mandranto Fitahiana, diplômé d’un Master en Ingénierie des systèmes d’information intégrés à l’École Nationale d’Informatique (ENI) de Fianarantsoa.</p>
+          <p>Mon parcours m’a progressivement conduit du développement applicatif vers l’administration des systèmes, l’automatisation des infrastructures et les pratiques DevOps. Je m’intéresse particulièrement à la manière dont les équipes peuvent livrer plus régulièrement, avec des environnements reproductibles et une sécurité intégrée dès le processus de déploiement.</p>
+          <p>J’aime comprendre le fonctionnement d’un système dans son ensemble : de la machine virtuelle jusqu’au pipeline, du conteneur jusqu’au cluster, et de la construction d’une image à sa vérification avant déploiement.</p>
+          <div class="focus-tags">
+            <span class="tag">Infrastructure as Code</span><span class="tag">CI/CD</span><span class="tag">Kubernetes</span>
+            <span class="tag">Linux Administration</span><span class="tag">DevSecOps</span><span class="tag">Cloud · AWS / GCP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="competences">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">02 / Stack technique</span><h2>Les outils derrière <span class="accent">l’infrastructure.</span></h2><p>Des compétences développées à travers mes expériences, mes travaux pratiques et la réalisation de mon infrastructure de démonstration.</p></div>
+        <div class="skill-grid">
+          <article class="skill-card reveal"><div class="skill-icon">01</div><h3>Infrastructure &amp; Virtualisation</h3><p>Administration d’environnements Linux, virtualisation et gestion des ressources d’infrastructure.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">02</div><h3>Infrastructure as Code</h3><p>Provisionnement reproductible avec Terraform et configuration automatisée avec Ansible.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">03</div><h3>Conteneurs &amp; Orchestration</h3><p>Construction et gestion d’images Docker, déploiement et orchestration avec Kubernetes.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">04</div><h3>CI/CD &amp; Automatisation</h3><p>Conception de pipelines GitLab CI/CD pour automatiser les étapes de validation, construction et déploiement.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">05</div><h3>DevSecOps &amp; Supply Chain</h3><p>Signature et vérification d’images avec Cosign, analyse de vulnérabilités et génération de SBOM.</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">06</div><h3>Cloud &amp; Réseaux</h3><p>Premières pratiques sur AWS et Google Cloud Platform, avec des bases en réseaux et accès distants sécurisés.</p></article>
+        </div>
+        <div class="tech-cloud reveal">
+          <strong>Technologies &amp; outils</strong>
+          <div class="tech-list">
+            <span class="tech">Linux / Ubuntu Server</span><span class="tech">Proxmox</span><span class="tech">Terraform</span><span class="tech">Ansible</span>
+            <span class="tech">Docker</span><span class="tech">Kubernetes</span><span class="tech">GitLab CI/CD</span><span class="tech">Git</span>
+            <span class="tech">Harbor</span><span class="tech">Cosign</span><span class="tech">SBOM</span><span class="tech">AWS</span><span class="tech">GCP</span><span class="tech">SSH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projets">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">03 / Projets &amp; réalisations</span><h2>Du concret. De l’automatisation. <span class="accent">Du contrôle.</span></h2><p>Quelques réalisations représentatives de mon orientation technique. Le projet d’infrastructure DevSecOps est au cœur de mon mémoire de fin d’études.</p></div>
+        <div class="projects-grid">
+          <article class="project-card featured reveal">
+            <div>
+              <div class="project-top"><span class="project-index">PROJECT_01 / PRINCIPAL</span><span class="project-type">Mémoire de Master</span></div>
+              <h3>Infrastructure automatisée &amp; chaîne DevSecOps</h3>
+              <p>Conception et mise en œuvre d’une infrastructure virtualisée et d’une chaîne de livraison sécurisée, depuis le provisionnement des machines jusqu’au déploiement sur Kubernetes.</p>
+              <ul>
+                <li>Provisionnement de machines virtuelles sur deux hôtes Proxmox avec Terraform.</li>
+                <li>Configuration des serveurs et du cluster Kubernetes avec Ansible.</li>
+                <li>Automatisation des étapes CI/CD avec GitLab et GitLab Runner.</li>
+                <li>Gestion des images avec Harbor, signature et vérification avec Cosign.</li>
+                <li>Analyse des vulnérabilités et génération de SBOM.</li>
+              </ul>
+              <div class="tech-list"><span class="tech">Proxmox</span><span class="tech">Terraform</span><span class="tech">Ansible</span><span class="tech">Kubernetes</span><span class="tech">GitLab</span><span class="tech">Harbor</span><span class="tech">Cosign</span></div>
             </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container section-card fade-up">
-            <h2>Skills</h2>
-            <div class="row">
-                <div class="col-md-3">
-                    <h4>Software Development</h4>
-                    <p>Proficient in building microservices architectures using JavaScript, Python, .NET, and Java, with a focus on scalability and maintainability.</p>
-                </div>
-                <div class="col-md-3">
-                    <h4>Infrastructure Engineering</h4>
-                    <p>Experienced in cloud infrastructure on AWS, infrastructure as code with Terraform, and containerization technologies like Docker and Kubernetes, alongside knowledge of network protocols and architectures.</p>
-                </div>
-                <div class="col-md-3">
-                    <h4>Version Control & CI/CD Tools</h4>
-                    <p>Also experienced in using Git and GitHub for version control, with CI/CD pipeline automation using Jenkins and proficiency in Secure Shell (SSH) for secure remote administration.</p>
-                </div>
-                <div class="col-md-3">
-                    <h4>Operating Systems</h4>
-                    <p>Familiar with Debian-based Linux distributions and Windows operating systems, emphasizing system administration and optimization.</p>
-                </div>
+            <div class="architecture" aria-label="Schéma simplifié du flux de déploiement">
+              <div class="arch-node">PROXMOX · TERRAFORM</div><div class="arch-arrow">↓</div>
+              <div class="arch-node">ANSIBLE · CONFIGURATION</div><div class="arch-arrow">↓</div>
+              <div class="arch-row"><div class="arch-node">GITLAB CI/CD</div><div class="arch-node">HARBOR</div></div>
+              <div class="arch-arrow">↓ BUILD · PUSH · SIGN</div>
+              <div class="arch-node highlight">COSIGN · VÉRIFICATION</div><div class="arch-arrow">↓</div>
+              <div class="arch-node highlight">CLUSTER KUBERNETES</div>
             </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-index">PROJECT_02</span><span class="project-type">Projet personnel</span></div>
+            <h3>TaskFlow · Application collaborative</h3>
+            <p>Prototype d’application de gestion de tâches et de projets, utilisé comme support applicatif pour explorer les besoins de livraison et d’exploitation d’un service.</p>
+            <div class="tech-list"><span class="tech">Node.js</span><span class="tech">TypeScript</span><span class="tech">React</span><span class="tech">MySQL</span><span class="tech">Docker</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-top"><span class="project-index">PROJECT_03</span><span class="project-type">Systèmes &amp; déploiement</span></div>
+            <h3>Environnements conteneurisés</h3>
+            <p>Pratique du packaging et de l’exécution de services avec Docker et Docker Compose, ainsi que de leur déploiement dans un environnement Kubernetes.</p>
+            <div class="tech-list"><span class="tech">Docker</span><span class="tech">Docker Compose</span><span class="tech">Kubernetes</span><span class="tech">Linux</span></div>
+          </article>
         </div>
+      </div>
     </section>
 
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container section-card fade-up">
-            <h2>Projects</h2>
-            <ul class="project-list">
-                <li><strong>High Availability (HA) Database and Web Infrastructure:</strong> Engineered a high-availability setup on Ubuntu Server featuring a master-slave database architecture and load-balanced web servers. Configured replication and failover mechanisms to ensure continuous database synchronization and quick recovery in case of failure. The HA architecture maximizes uptime and reliability for both database and web services, enhancing fault tolerance and system resilience.</li>
-                <li><strong>Microservices Deployment:</strong> Designed and implemented a microservices architecture for web, desktop, and mobile applications, using Docker containers for isolated, consistent deployments across platforms.</li>
-                <li><strong>Continuous Integration/Continuous Deployment (CI/CD):</strong> Set up a CI/CD pipeline with Jenkins to automate testing, integration, and deployment, reducing delivery time and enhancing code quality.</li>
-                <li><strong>Static Web Applications:</strong> Created and deployed static websites on GitHub Pages, focusing on front-end performance optimization and responsive design.</li>
-                <li><strong>Container Orchestration:</strong> Utilized Docker Compose and Kubernetes for container orchestration, enabling scalable, resilient application deployments with automated resource management.</li>
-                <li><strong>Auto-Scalable Architecture on GKE/GCP:</strong> Set up an auto-scalable architecture on Google Kubernetes Engine (GKE) within Google Cloud Platform (GCP), allowing dynamic scaling of resources based on workload demands to ensure optimal performance and cost efficiency.</li>
-            </ul>
+    <section class="section" id="parcours">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">04 / Parcours</span><h2>Un parcours qui m’a mené vers <span class="accent">l’infrastructure.</span></h2><p>Des premières expériences en développement à une spécialisation progressive dans les systèmes, l’automatisation et le DevOps.</p></div>
+        <div class="timeline">
+          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>JUIN – NOVEMBRE 2026</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · DevOps &amp; Administration systèmes et réseaux</h3><div class="place">IBONIA</div><p>Expérience orientée vers les pratiques DevOps, l’administration des systèmes et des réseaux, et l’automatisation des environnements.</p></div></div>
+          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>SEPTEMBRE – NOVEMBRE 2024</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · Développement &amp; pratiques CI/CD</h3><div class="place">Canal+ Madagascar</div><p>Participation à des travaux autour d’une application de gestion de stock et découverte des pratiques d’intégration et de livraison continues.</p></div></div>
+          <div class="timeline-item reveal"><div class="timeline-card"><div class="timeline-meta"><span>OCTOBRE – NOVEMBRE 2023</span><span>EXPÉRIENCE PROFESSIONNELLE</span></div><h3>Stage · Développement Web</h3><div class="place">Entreprendre À Madagascar</div><p>Première expérience professionnelle en développement Web, notamment avec Flask, HTML et CSS.</p></div></div>
         </div>
-    </section>
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container section-card fade-up">
-            <h2>Services</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <img src="UIUX.png" alt="Frontend Development" class="img-fluid mb-3">
-                        <h4>Frontend Development</h4>
-                        <p>Building high-performing User Interface</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <img src="microservice.jpeg" alt="Multi-platform App" class="img-fluid mb-3">
-                        <h4>Multi-platform App</h4>
-                        <p>Developing Multi-platform and Microservice applications</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <img src="CloudComputing.jpeg" alt="Cloud Services" class="img-fluid mb-3">
-                        <h4>Cloud Services</h4>
-                        <p>Deploying and managing services on AWS, GCP.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="education-section reveal">
+          <span class="eyebrow">Formation</span>
+          <div class="education-grid">
+            <article class="education-card"><span class="year">2025 – 2026</span><h3>Master 2</h3><p>Ingénierie des systèmes d’information intégrés · ENI Fianarantsoa</p></article>
+            <article class="education-card"><span class="year">2024 – 2025</span><h3>Master 1</h3><p>Informatique · ENI Fianarantsoa</p></article>
+            <article class="education-card"><span class="year">2021 – 2024</span><h3>Licence professionnelle</h3><p>Informatique · ENI Fianarantsoa</p></article>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container section-card fade-up">
-            <h2>Contact</h2>
-            <div class="contact-card">
-                <p>Feel free to reach out for any freelance opportunities!</p>
-                <p><i class="fas fa-envelope"></i> Email: mandrantofit@gmail.com</p>
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: +261 34 25 822 12</p>
-                <div class="mt-4">
-                    <a href="CV_2026-04-21_Mandranto Fitahiana_RATSIANDAVANA.pdf" class="btn btn-info" download>
-                        <i class="fas fa-download"></i> Download My CV
-                    </a>
-                </div>
-            </div>
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div><span class="eyebrow">05 / Contact</span><h3>Un projet, une équipe, une opportunité ?<br><span class="accent">Parlons technique.</span></h3><p>Je suis ouvert aux opportunités en DevOps, CI/CD, administration Linux, automatisation des infrastructures et DevSecOps. Motivé à apprendre, progresser et contribuer à des projets concrets.</p><a class="btn btn-primary" href="mailto:mandrantofit@gmail.com">Entrer en contact ↗</a></div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:mandrantofit@gmail.com"><span>✉ Email</span><span>mandrantofit@gmail.com ↗</span></a>
+            <a class="contact-link" href="https://wa.me/261342582212" target="_blank" rel="noopener noreferrer"><span>◉ WhatsApp</span><span>Me contacter ↗</span></a>
+            <a class="contact-link" href="https://github.com/mandrantofit" target="_blank" rel="noopener noreferrer"><span>⌘ GitHub</span><span>mandrantofit ↗</span></a>
+            <a class="contact-link" href="CV_2026-04-21_Mandranto Fitahiana_RATSIANDAVANA.pdf" download><span>↓ Curriculum vitæ</span><span>Télécharger ↗</span></a>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Ratsiandavana Mandranto Fitahiana</p>
-        <p><a href="https://github.com/mandrantofit">GitHub</a></p>
-    </footer>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Ratsiandavana Mandranto Fitahiana</span><span class="accent">Conçu avec curiosité · Propulsé par du café et de l’automatisation.</span></div></footer>
+  <a class="back-top" id="backTop" href="#accueil" aria-label="Retour en haut">↑</a>
 
-    <!-- Bootstrap and JS scripts -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 550), { passive: true });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
-
 </html>
