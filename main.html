@@ -10,16 +10,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = savedTheme || preferredTheme;
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    }());
+  </script>
 </head>
 <body>
   <div class="topbar">
     <nav class="nav container" aria-label="Navigation principale">
       <a class="brand" href="#accueil"><span class="brand-mark">MF</span><span>mandranto<span class="accent">.portfolio</span></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
         <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#projets">Projets</a>
         <a href="#parcours">Parcours</a><a class="nav-cta" href="#contact">Me contacter ↗</a>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Activer le thème clair" aria-pressed="false" title="Activer le thème clair">☼</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
     </nav>
   </div>
 
@@ -208,6 +220,33 @@
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    const applyTheme = (theme, persist = false) => {
+      const isLight = theme === 'light';
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = isLight ? '☾' : '☼';
+      themeToggle.setAttribute('aria-label', isLight ? 'Activer le thème sombre' : 'Activer le thème clair');
+      themeToggle.setAttribute('title', isLight ? 'Activer le thème sombre' : 'Activer le thème clair');
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeColor.setAttribute('content', isLight ? '#f3f7fb' : '#080d18');
+
+      if (persist) {
+        try {
+          localStorage.setItem('portfolio-theme', theme);
+        } catch {
+          return;
+        }
+      }
+    };
+
+    applyTheme(document.documentElement.dataset.theme || 'dark');
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme, true);
+    });
+
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
